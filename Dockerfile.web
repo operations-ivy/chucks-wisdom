@@ -33,6 +33,7 @@ WORKDIR /code
 ENV DB_CONNECTION_STRING=
 COPY reader.py cyberpunk.py metrics.py /code/
 COPY templates/ /code/templates/
+COPY static/ /code/static/
 
 EXPOSE 5000
 

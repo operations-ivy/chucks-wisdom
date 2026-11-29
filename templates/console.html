@@ -4,30 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sample App — reader.brick.nozdormu.cloud</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
+@font-face{
+  font-family:"Terminus";
+  src:url("{{ url_for('static', filename='fonts/terminus.woff2') }}") format("woff2");
+  font-display:swap;
+}
 :root{
-  --bg:#07050f;
-  --bg-alt:#0c0819;
-  --panel:#0e0a1e;
-  --panel-2:#120d24;
-  --line:#241a44;
-  --line-bright:#3a2a6e;
-  --text:#e7e3ff;
-  --text-dim:#8b84b8;
-  --text-faint:#5c5488;
-  --magenta:#ff2a6d;
-  --cyan:#05d9e8;
-  --amber:#f9c80e;
-  --violet:#9d4edd;
-  --acid:#39ff88;
-  --pink:#ff6ec7;
-  --danger:#ff3860;
-  --font-display:'Orbitron',"Segoe UI",sans-serif;
-  --font-ui:'Rajdhani',"Segoe UI",sans-serif;
-  --font-mono:'Share Tech Mono','Courier New',monospace;
+  --bg:#111318;
+  --bg-alt:#14171d;
+  --panel:#161b24;
+  --panel-2:#1a202b;
+  --line:#262e3b;
+  --line-bright:#3a4350;
+  --text:#93b3d7;
+  --text-dim:#6f86a3;
+  --text-faint:#4f5d70;
+  --magenta:#9b60e4;
+  --cyan:#3e9fe1;
+  --amber:#cfd2a8;
+  --violet:#b98af0;
+  --acid:#6fb3a0;
+  --pink:#e07a90;
+  --danger:#c25f73;
+  --font-display:'Terminus',monospace;
+  --font-ui:'Terminus',monospace;
+  --font-mono:'Terminus',monospace;
 }
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
@@ -37,7 +39,7 @@ body{
   font-family:var(--font-ui);
   min-height:100vh;
 }
-::selection{background:var(--magenta);color:#07050f;}
+::selection{background:var(--magenta);color:var(--bg);}
 a{color:var(--cyan);}
 button, input{font-family:inherit;}
 
@@ -79,7 +81,7 @@ button, input{font-family:inherit;}
   padding:18px 20px;
   position:relative;
   overflow:hidden;
-  box-shadow:0 0 0 1px rgba(5,217,232,0.08), 0 18px 60px -30px rgba(255,42,109,0.35);
+  box-shadow:0 0 0 1px color-mix(in srgb, var(--cyan) 8%, transparent), 0 18px 60px -30px color-mix(in srgb, var(--magenta) 35%, transparent);
   animation:power-on .8s ease-out;
 }
 .hud::before{
@@ -122,7 +124,7 @@ button, input{font-family:inherit;}
   font-size:clamp(28px,5vw,44px);
   letter-spacing:.03em;
   color:var(--text);
-  text-shadow:0 0 18px rgba(255,42,109,0.55), 0 0 42px rgba(5,217,232,0.25);
+  text-shadow:0 0 18px color-mix(in srgb, var(--magenta) 55%, transparent), 0 0 42px color-mix(in srgb, var(--cyan) 25%, transparent);
   line-height:1.05;
 }
 .brand-title .accent{ color:var(--magenta); }
@@ -187,9 +189,9 @@ button, input{font-family:inherit;}
   color:var(--text-faint);
   text-transform:uppercase;
 }
-.stat.mag .n{ color:var(--magenta); text-shadow:0 0 12px rgba(255,42,109,.6); }
-.stat.cy .n{ color:var(--cyan); text-shadow:0 0 12px rgba(5,217,232,.6); }
-.stat.vi .n{ color:var(--violet); text-shadow:0 0 12px rgba(157,78,221,.6); }
+.stat.mag .n{ color:var(--magenta); text-shadow:0 0 12px color-mix(in srgb, var(--magenta) 60%, transparent); }
+.stat.cy .n{ color:var(--cyan); text-shadow:0 0 12px color-mix(in srgb, var(--cyan) 60%, transparent); }
+.stat.vi .n{ color:var(--violet); text-shadow:0 0 12px color-mix(in srgb, var(--violet) 60%, transparent); }
 
 /* ---------- CONTROLS ---------- */
 .controls{
@@ -235,7 +237,7 @@ button, input{font-family:inherit;}
   cursor:pointer;
   transition:border-color .15s, box-shadow .15s, transform .1s;
 }
-.btn:hover{ border-color:var(--cyan); box-shadow:0 0 16px rgba(5,217,232,.35); }
+.btn:hover{ border-color:var(--cyan); box-shadow:0 0 16px color-mix(in srgb, var(--cyan) 35%, transparent); }
 .btn:active{ transform:translateY(1px); }
 .btn:focus-visible, input:focus-visible, textarea:focus-visible, .cat-chip:focus-visible{
   outline:2px solid var(--cyan);
@@ -243,7 +245,7 @@ button, input{font-family:inherit;}
 }
 .btn.ghost{ background:transparent; }
 .btn.hot{ border-color:var(--magenta); color:var(--magenta); }
-.btn.hot:hover{ box-shadow:0 0 16px rgba(255,42,109,.4); }
+.btn.hot:hover{ box-shadow:0 0 16px color-mix(in srgb, var(--magenta) 40%, transparent); }
 
 /* ---------- LAYOUT ---------- */
 .console{
@@ -305,7 +307,7 @@ button, input{font-family:inherit;}
 }
 @media (max-width:760px){ .cat-chip{ width:auto; } }
 .cat-chip:hover{ background:var(--bg-alt); color:var(--text); }
-.cat-chip.active{ background:rgba(5,217,232,0.08); color:var(--text); box-shadow:0 0 12px rgba(5,217,232,.25) inset; }
+.cat-chip.active{ background:color-mix(in srgb, var(--cyan) 8%, transparent); color:var(--text); box-shadow:0 0 12px color-mix(in srgb, var(--cyan) 25%, transparent) inset; }
 .cat-chip .id{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; flex:1; }
 .cat-chip .ct{ color:var(--text-faint); font-size:11px; }
 
@@ -630,7 +632,9 @@ footer code{ color:var(--text-dim); }
 (function(){
   "use strict";
 
-  var HUES = ["#ff2a6d","#05d9e8","#f9c80e","#9d4edd","#39ff88","#ff6ec7"];
+  // The accents, from the CSS variables, so the cards follow the theme.
+  var ROOT = getComputedStyle(document.documentElement);
+  var HUES = ["--magenta","--cyan","--amber","--violet","--acid","--pink"].map(function(v){ return ROOT.getPropertyValue(v).trim(); });
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var DEFAULT_SOURCE = "/api";
 
