@@ -22,7 +22,7 @@ spec:
         chuck.io/storage-node: "true"
       containers:
         - name: postgres
-          image: postgres:15
+          image: postgres:19
           # From the chuck-db SealedSecret (brick-k8s-secrets/chucks-wisdom/).
           # Postgres only reads these when it creates the database; the
           # password was changed on the running database with ALTER ROLE.
