@@ -74,12 +74,15 @@ spec:
           ports:
             - name: metrics
               containerPort: 9187
+          # No CPU limit: it averages 0.5m, but each scrape's queries come in a
+          # burst, and a 100m limit throttled 34% of its periods
+          # (CPUThrottlingHigh, 2026-12-10). The request keeps it fairly
+          # scheduled; node-exporter has the same (brick-k8s-config).
           resources:
             requests:
               cpu: 10m
               memory: 24Mi
             limits:
-              cpu: 100m
               memory: 64Mi
           securityContext:
             allowPrivilegeEscalation: false
