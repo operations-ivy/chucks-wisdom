@@ -48,7 +48,7 @@ spec:
         # k8s_config/metrics/): connections, transactions, table and database
         # sizes, locks. Same credentials as the app, over localhost.
         - name: postgres-exporter
-          image: quay.io/prometheuscommunity/postgres-exporter:v0.17.1
+          image: quay.io/prometheuscommunity/postgres-exporter:v0.21.1
           # postmaster: when Postgres started (off by default).
           args: ["--collector.postmaster"]
           env:
